@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1616">
+    <title>Room // xrito</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="room-page">
+    <div class="aura-container" aria-hidden="true">
+        <div class="aura-blob"></div>
+        <div class="aura-blob aura-blob-2"></div>
+    </div>
+
+    <main class="room-page-container" id="roomContent">
+        <a class="room-back" href="./">← back to the hallway</a>
+        <header class="room-header">
+            <p class="room-kicker" id="roomKicker"></p>
+            <h1 id="roomTitle" data-text=""></h1>
+            <p class="room-description" id="roomDescription"></p>
+        </header>
+
+        <figure class="room-stage">
+            <img id="roomImage" alt="">
+            <figcaption id="roomCaption"></figcaption>
+        </figure>
+
+        <footer class="room-footer">
+            <span id="roomFootnote"></span>
+            <a href="gallery/index.html?room=gallery-room">visit the Gallery Room →</a>
+        </footer>
+    </main>
+
+    <main class="room-page-container room-not-found" id="roomNotFound" hidden>
+        <p class="room-kicker">signal not found</p>
+        <h1>Unknown room</h1>
+        <p>That room does not exist in this house.</p>
+        <a class="room-back" href="./">← back to the hallway</a>
+    </main>
+
+    <script>
+        const rooms = {
+            'living-room': {
+                title: 'Living Room',
+                kicker: 'ROOM 01 // HOME',
+                description: 'A soft place to land. Let the day slow down for a while.',
+                caption: 'The fire is on. Make yourself at home.',
+                footnote: 'warm light // familiar things',
+                image: 'assets/living%20room.gif'
+            },
+            'reading-room': {
+                title: 'Reading Room',
+                kicker: 'ROOM 02 // QUIET',
+                description: 'A quiet desk by the window, somewhere to read and let your thoughts wander.',
+                caption: 'Stay as long as you like.',
+                footnote: 'one more page // no rush',
+                image: 'assets/reading%20room.gif'
+            }
+        };
+
+        const room = rooms[new URLSearchParams(window.location.search).get('room')];
+        if (room) {
+            document.body.classList.add(`${room.title.toLowerCase().replace(' ', '-')}-page`);
+            document.title = `${room.title} // xrito`;
+            document.getElementById('roomKicker').textContent = room.kicker;
+            document.getElementById('roomTitle').textContent = room.title;
+            document.getElementById('roomTitle').dataset.text = room.title.toLowerCase();
+            document.getElementById('roomDescription').textContent = room.description;
+            document.getElementById('roomCaption').textContent = room.caption;
+            document.getElementById('roomFootnote').textContent = room.footnote;
+            document.getElementById('roomImage').src = room.image;
+        } else {
+            document.getElementById('roomContent').hidden = true;
+            document.getElementById('roomNotFound').hidden = false;
+        }
+    </script>
+    <script src="js/oneko.js"></script>
+    <script src="js/snow.js"></script>
+</body>
+
+</html>

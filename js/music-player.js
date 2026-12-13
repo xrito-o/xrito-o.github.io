@@ -15,9 +15,10 @@ document.addEventListener('DOMContentLoaded', () => {
     playerContainer.className = 'music-player';
     playerContainer.innerHTML = `
         <div class="player-controls">
-            <button id="play-pause" class="player-btn">play</button>
+            <button id="play-pause" class="player-btn" type="button" aria-pressed="false">play</button>
             <div class="track-info">
                 <span id="track-name" class="track-name">initializing...</span>
+                <span id="player-status" class="player-status" aria-live="polite">trying autoplay...</span>
                 <div class="progress-bar">
                     <div id="progress" class="progress-fill"></div>
                 </div>
@@ -32,6 +33,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const volumeSlider = document.getElementById('volume');
     const progressFill = document.getElementById('progress');
     const trackNameDisplay = document.getElementById('track-name');
+    const playerStatus = document.getElementById('player-status');
+    let playbackError = '';
+
+    function updatePlaybackState(isPlaying) {
+        playPauseBtn.textContent = isPlaying ? 'pause' : 'play';
+        playPauseBtn.setAttribute('aria-pressed', String(isPlaying));
+        playPauseBtn.classList.toggle('playing', isPlaying);
+        playerStatus.textContent = isPlaying ? 'now playing' : playbackError || 'paused';
+    }
+
+    function playAudio() {
+        if (!audio) return;
+
+        playbackError = '';
+        playerStatus.textContent = 'starting playback...';
+        audio.play().then(() => {
+            updatePlaybackState(true);
+        }).catch((error) => {
+            if (error && error.name === 'NotAllowedError') {
+                playbackError = 'autoplay blocked — press play';
+            } else {
+                playbackError = 'unable to play — press play to retry';
+            }
+            updatePlaybackState(false);
+        });
+    }
 
     function loadRandomTrack() {
         let newIndex;
@@ -48,35 +75,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
         audio = new Audio(musicFolder + trackFile);
         audio.volume = volumeSlider.value;
+        progressFill.style.width = '0%';
+        playbackError = '';
+        playerStatus.textContent = 'trying autoplay...';
 
         // Clean up display name (remove .mp3 and replace - with space)
         const displayName = trackFile.replace('.mp3', '').replace(/-/g, ' ');
         trackNameDisplay.textContent = displayName;
 
         audio.addEventListener('timeupdate', () => {
-            const progress = (audio.currentTime / audio.duration) * 100;
+            const progress = Number.isFinite(audio.duration) && audio.duration > 0
+                ? (audio.currentTime / audio.duration) * 100
+                : 0;
             progressFill.style.width = `${progress}%`;
+        });
+
+        audio.addEventListener('play', () => updatePlaybackState(true));
+        audio.addEventListener('pause', () => updatePlaybackState(false));
+        audio.addEventListener('error', () => {
+            playbackError = 'track unavailable';
+            updatePlaybackState(false);
         });
 
         audio.addEventListener('ended', () => {
             loadRandomTrack();
-            audio.play().catch(() => {
-                playPauseBtn.textContent = 'play';
-                playPauseBtn.classList.remove('playing');
-            });
+            playAudio();
         });
     }
 
     playPauseBtn.addEventListener('click', () => {
         if (!audio) return;
         if (audio.paused) {
-            audio.play();
-            playPauseBtn.textContent = 'pause';
-            playPauseBtn.classList.add('playing');
+            playAudio();
         } else {
             audio.pause();
-            playPauseBtn.textContent = 'play';
-            playPauseBtn.classList.remove('playing');
         }
     });
 
@@ -87,23 +119,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Handle initial load
     loadRandomTrack();
 
-    // Autoplay attempt / Interaction trigger
-    const startAudio = () => {
-        if (!audio) return;
-        audio.play().then(() => {
-            playPauseBtn.textContent = 'pause';
-            playPauseBtn.classList.add('playing');
-            document.removeEventListener('click', startAudio);
-            document.removeEventListener('keydown', startAudio);
-        }).catch(err => {
-            console.log("Autoplay blocked. Waiting for interaction.");
-        });
-    };
-
-    // Try playing immediately
-    startAudio();
-
-    // Also listen for first interaction
-    document.addEventListener('click', startAudio);
-    document.addEventListener('keydown', startAudio);
+    // Try audible autoplay; browsers may require the visitor to press play.
+    playAudio();
 });

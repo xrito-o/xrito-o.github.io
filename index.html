@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>xrito // the wired</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="room-home">
     <div class="aura-container">
         <div class="aura-blob"></div>
         <div class="aura-blob aura-blob-2"></div>
@@ -19,30 +19,56 @@
             <h1 data-text="xrito">xrito</h1>
 
             <div class="pfp-container">
-                <img src="pfp.png" alt="Profile Picture" class="pfp">
+                <img src="assets/pfp.png" alt="Profile Picture" class="pfp">
             </div>
         </header>
 
         <main>
             <p>
-                There is no border between the world and the network.
-                Everything is connected. My presence here is merely an echo of
-                data—a digital artifact in a constant state of flux.
-                I create, I observe, and I fade.
+                Welcome to my little corner of the Wired.
+                Pick a room and stay for a while.
             </p>
 
-            <nav>
-                <a href="gallery/" class="nav-link">view_gallery</a>
+            <p class="hallway-sign">YOU ARE HERE // CHOOSE A DOOR</p>
+
+            <nav class="room-hallway" aria-label="Explore the rooms">
+                <a href="room.html?room=living-room" class="room-door living-room">
+                    <span class="room-preview" aria-hidden="true">
+                        <img src="assets/living%20room.gif" alt="">
+                    </span>
+                    <span class="door-name">Living Room</span>
+                    <span class="door-description">Travel, home, and shared moments</span>
+                    <span class="door-enter">step inside →</span>
+                </a>
+                <a href="room.html?room=reading-room" class="room-door reading-room">
+                    <span class="room-preview" aria-hidden="true">
+                        <img src="assets/reading%20room.gif" alt="">
+                    </span>
+                    <span class="door-name">Reading Room</span>
+                    <span class="door-description">Old photos and stories from before</span>
+                    <span class="door-enter">step inside →</span>
+                </a>
+                <a href="gallery/index.html?room=gallery-room" class="room-door gallery-room">
+                    <span class="room-preview gallery-preview" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <span class="door-name">Gallery Room</span>
+                    <span class="door-description">Browse every album in one place</span>
+                    <span class="door-enter">view the collection →</span>
+                </a>
+                <a href="cafe.html" class="room-door my-cafe">
+                    <span class="room-preview" aria-hidden="true">
+                        <img src="assets/2v9sf72a41c81.gif" alt="">
+                    </span>
+                    <span class="door-name">My Cafe</span>
+                    <span class="door-description">A quiet corner, a little music</span>
+                    <span class="door-enter">come on in →</span>
+                </a>
             </nav>
         </main>
 
-        <div class="glitch-asset-container">
-            <img src="assets/2v9sf72a41c81.gif" alt="Digital Artifact" class="glitch-gif">
-        </div>
-
-        <script src="oneko.js"></script>
-        <script src="music-player.js"></script>
-        <script src="snow.js"></script>
+        <script src="js/oneko.js"></script>
+        <script src="js/snow.js"></script>
     </div>
 
 </body>

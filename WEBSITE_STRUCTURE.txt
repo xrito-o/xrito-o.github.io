@@ -1,0 +1,121 @@
+X R I T O  -  WEBSITE STRUCTURE AND FUNCTION
+=============================================
+
+PROJECT OVERVIEW
+----------------
+This is a static personal website built with HTML, CSS, and vanilla JavaScript.
+There is no backend, database, build system, or frontend framework. The pages
+load their content and media from files in this repository.
+
+
+PAGE FLOW
+---------
+index.html
+  The hallway homepage. Its four doors link to:
+
+  Living Room   -> room.html?room=living-room
+  Reading Room  -> room.html?room=reading-room
+  Gallery Room  -> gallery/index.html?room=gallery-room
+  My Cafe       -> cafe.html
+
+The Living Room and Reading Room are standalone scenes that display their
+matching GIFs. They do not show the photo archive. The Gallery Room is the
+only room that displays album photos.
+
+
+PROJECT FILES
+-------------
+xrito-o.github.io/
+|
+|-- index.html
+|     Homepage and navigation hallway. Links visitors to all four rooms.
+|
+|-- room.html
+|     Shared page for the Living Room and Reading Room. The "room" query
+|     parameter selects the title, description, colors, and room GIF.
+|
+|-- cafe.html
+|     My Cafe page. Shows the cafe GIF and loads the music player.
+|
+|-- css/
+|   `-- style.css
+|       Shared styles for the hallway, standalone rooms, and cafe.
+|       The Gallery Room has its own styles inside gallery/index.html.
+|
+|-- js/
+|   |-- music-player.js
+|   |     Creates the music player, chooses a random track, and handles play,
+|   |     pause, volume, progress, and track changes. It tries autoplay, but
+|   |     browsers may require the visitor to press Play.
+|   |-- snow.js
+|   |     Draws and animates a light snowfall on a canvas; resizes with the window.
+|   `-- oneko.js
+|         Adds the small animated cat that follows the pointer and occasionally
+|         idles or sleeps. It remembers its state in browser local storage.
+|
+|-- assets/
+|   |-- living room.gif       Living Room scene.
+|   |-- reading room.gif      Reading Room scene.
+|   |-- 2v9sf72a41c81.gif     My Cafe scene.
+|   |-- oneko.gif             Sprite sheet used by js/oneko.js.
+|   `-- pfp.png               Homepage profile image.
+|
+|-- music/
+|     MP3 files used by js/music-player.js.
+|
+|-- gallery/
+|   |-- index.html
+|   |     Gallery Room layout, photo browsing, pagination, and image viewer.
+|   |     Its CSS and JavaScript are included in this HTML file.
+|   |
+|   |-- photos.json
+|   |     Manifest that maps album folder names to relative image paths.
+|   |
+|   |-- generate-photos.js
+|   |     Node.js script that scans photos/ and rebuilds photos.json.
+|   |
+|   |-- README.md
+|   |     Gallery-specific notes.
+|   |
+|   |-- photos/
+|   |     Holds the My Home Area album, which is currently shown in the gallery.
+|   `-- other-photos/
+|         Holds albums not included in the gallery: CTG, Cox's Bazar, Sylhet,
+|         My Childhood, and Archive.
+|
+|-- auto-push.bat
+|     Windows helper that stages, commits, and pushes changes to origin/main.
+|
+|-- auto-push.sh
+      Bash helper that stages, commits, and pushes changes to origin/main.
+
+
+HOW THE GALLERY WORKS
+---------------------
+1. The Gallery Room opens gallery/index.html with room=gallery-room.
+2. The page fetches gallery/photos.json.
+3. Album buttons filter the photos included in the manifest. "All Photos"
+   shows all photos currently included there (currently only My Home Area).
+4. Photos are displayed six at a time. Previous/Next buttons change pages.
+5. Selecting a photo opens it in a larger viewer; click Close, the backdrop,
+   or press Escape to leave the viewer.
+6. To add or remove photos from the public gallery, put supported image files
+   in an album folder under gallery/photos/ and regenerate the manifest with:
+
+       node gallery/generate-photos.js
+
+   Supported image types: JPG, JPEG, PNG, GIF, WEBP, and BMP.
+
+
+TECHNICAL NOTES
+---------------
+- The site is made to run as a static website, such as on GitHub Pages.
+- Room pages use URL query parameters to choose their content.
+- Photos and room scenes are local repository assets; there is no remote
+  content service or user-submission system.
+- Photos under gallery/other-photos/ are omitted from the gallery manifest,
+  but static files in a public repository may still be accessible by direct URL.
+- Google Fonts are requested by the pages; fallback fonts are provided.
+- Audible autoplay is browser-controlled and cannot be guaranteed.
+- auto-push.bat and auto-push.sh perform Git commits and push to origin/main
+  when run; they are manual helper scripts, not part of page loading.

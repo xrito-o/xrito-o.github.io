@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photo Album</title>
+    <title>Gallery Room // xrito</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -506,6 +506,377 @@
             color: #5d4037;
             font-style: italic;
         }
+
+        /* Gallery Room: a quiet, curated exhibition wall */
+        :root {
+            color-scheme: light;
+            --page-bg: #f0eadc;
+            --text-color: #302b26;
+            --accent-color: #9a7650;
+            --muted-color: #82786b;
+            --line-color: rgba(91, 73, 52, 0.2);
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at 50% 8%, rgba(196, 163, 113, 0.2), transparent 36rem),
+                linear-gradient(135deg, #332e29, #51463b 52%, #2d2925);
+            color: var(--text-color);
+        }
+
+        body::before {
+            opacity: 0.12;
+            background-image: radial-gradient(rgba(247, 234, 211, 0.3) 0.6px, transparent 0.6px);
+            background-size: 4px 4px;
+        }
+
+        .book {
+            width: min(1420px, 94vw);
+            max-width: 1420px;
+            height: min(880px, 90vh);
+            min-height: 640px;
+            background: #e9e2d4;
+            border: 1px solid rgba(224, 207, 176, 0.7);
+            border-radius: 8px;
+            box-shadow: 0 28px 80px rgba(13, 10, 8, 0.52), 0 0 0 5px rgba(24, 19, 15, 0.22);
+        }
+
+        .book::before {
+            left: 320px;
+            width: 2px;
+            margin-left: -1px;
+            background: linear-gradient(90deg, transparent, rgba(71, 54, 37, 0.2), transparent);
+        }
+
+        .left-page {
+            flex: 0 0 320px;
+            padding: 2.5rem 2rem;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 45%),
+                #eee7d9;
+        }
+
+        .right-page {
+            flex: 1 1 auto;
+            padding: 2.5rem clamp(1.5rem, 3vw, 3rem);
+            background:
+                radial-gradient(ellipse at 50% 0, rgba(255, 255, 255, 0.76), transparent 70%),
+                linear-gradient(180deg, #f3efe6, #eae5da);
+            scrollbar-color: #aa997e #e8e1d4;
+        }
+
+        h1 {
+            margin-bottom: 0.85rem;
+            padding-bottom: 1rem;
+            color: #302a24;
+            font: 700 2rem 'Playfair Display', Georgia, serif;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+            text-align: left;
+            border-bottom: 1px solid rgba(121, 93, 61, 0.3);
+        }
+
+        h1::before {
+            content: 'X R I T O  /  PHOTO COLLECTION';
+            position: static;
+            display: block;
+            width: auto;
+            height: auto;
+            margin-bottom: 0.75rem;
+            color: #9a7650;
+            clip-path: none;
+            opacity: 1;
+            animation: none;
+            font: 600 0.58rem 'Inter', sans-serif;
+            letter-spacing: 0.16em;
+        }
+
+        h1:hover::before {
+            animation: none;
+            color: #9a7650;
+        }
+
+        .intro {
+            margin-bottom: 1.5rem;
+            color: #74695d;
+            font: italic 0.96rem/1.65 'Playfair Display', Georgia, serif;
+            text-align: left;
+        }
+
+        .area-nav {
+            gap: 0.3rem;
+            margin: 1rem 0;
+            padding: 0 0.3rem 0 0;
+            scrollbar-color: #b7a78e transparent;
+        }
+
+        .area-btn {
+            padding: 0.68rem 0.75rem;
+            color: #60574d;
+            font: 500 0.88rem 'Inter', sans-serif;
+            border: 1px solid transparent;
+            border-bottom-color: rgba(110, 91, 67, 0.14);
+            border-radius: 3px;
+            transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+        }
+
+        .area-btn:hover,
+        .area-btn.active {
+            padding-left: 0.75rem;
+            color: #392f26;
+            font-weight: 600;
+            background: rgba(154, 118, 80, 0.1);
+            border-color: rgba(154, 118, 80, 0.2);
+        }
+
+        .area-btn.active::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            margin-right: 0.65rem;
+            vertical-align: middle;
+            background: #9a7650;
+            border-radius: 50%;
+        }
+
+        .book-footer {
+            padding-top: 1.2rem;
+            color: #82786b;
+            font: 0.75rem 'Inter', sans-serif;
+            border-top-color: rgba(91, 73, 52, 0.16);
+        }
+
+        .home-link {
+            color: #806344;
+            font: 500 0.82rem 'Inter', sans-serif;
+            text-decoration: none;
+        }
+
+        .home-link:hover {
+            color: #352b23;
+        }
+
+        .home-link:focus-visible,
+        .area-btn:focus-visible,
+        .page-btn:focus-visible,
+        .close-modal:focus-visible {
+            outline: 2px solid #9a7650;
+            outline-offset: 3px;
+        }
+
+        .gallery {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-content: start;
+            gap: clamp(1rem, 2.2vw, 1.8rem);
+            padding: 0.5rem 0.25rem 1rem;
+        }
+
+        .photo-item {
+            padding: 0;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            transform: none !important;
+            transition: transform 180ms ease;
+        }
+
+        .photo-item::after {
+            display: none;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: none;
+        }
+
+        .photo-item img {
+            height: clamp(155px, 23vh, 240px);
+            border: 0;
+            border-radius: 2px;
+            filter: saturate(0.94) contrast(1.02);
+            cursor: zoom-in;
+        }
+
+        .photo-item:hover img {
+            filter: saturate(1.04) contrast(1.02);
+        }
+
+        .photo-caption {
+            position: static;
+            display: block;
+            padding: 0.65rem 0.1rem 0.55rem;
+            color: #4c4033;
+            font: 500 0.76rem 'Inter', sans-serif;
+            letter-spacing: 0.015em;
+            text-align: left;
+            border-bottom: 1px solid rgba(91, 73, 52, 0.14);
+        }
+
+        .pagination {
+            margin-top: 0.5rem;
+            padding: 1rem 0 0.5rem;
+            border-top: 1px solid rgba(91, 73, 52, 0.16);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .page-btn {
+            padding: 0.55rem 0.8rem;
+            color: #806344;
+            font: 500 0.78rem 'Inter', sans-serif;
+            border: 1px solid rgba(121, 93, 61, 0.22);
+            border-radius: 3px;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            color: #352b23;
+            background: rgba(154, 118, 80, 0.08);
+            border-color: #9a7650;
+        }
+
+        .page-info {
+            color: #74695d;
+            font: 0.78rem 'Inter', sans-serif;
+            font-style: normal;
+        }
+
+        .album-cover-placeholder {
+            color: #756a5e;
+        }
+
+        .album-cover-placeholder svg {
+            color: #9a7650;
+        }
+
+        .album-cover-placeholder h2 {
+            color: #3a3027;
+            font: 700 1.45rem 'Playfair Display', Georgia, serif;
+        }
+
+        .modal {
+            background: rgba(25, 21, 17, 0.92);
+            backdrop-filter: blur(7px);
+        }
+
+        .modal-content {
+            border: 10px solid #f4eee3;
+            border-radius: 2px;
+            background: #f4eee3;
+            box-shadow: 0 22px 65px rgba(0, 0, 0, 0.55);
+        }
+
+        .modal-caption {
+            padding: 0.65rem 0.8rem 0.85rem;
+            color: #43382d;
+            background: #f4eee3;
+            font: 0.88rem 'Inter', sans-serif;
+        }
+
+        .close-modal {
+            color: #efe0c8;
+            font: 500 0.85rem 'Inter', sans-serif;
+        }
+
+        .close-modal:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                padding: 1rem;
+                align-items: flex-start;
+                background:
+                    radial-gradient(ellipse at 50% 0, rgba(196, 163, 113, 0.18), transparent 34rem),
+                    #3b342d;
+            }
+
+            .book {
+                width: 100%;
+                height: auto;
+                min-height: 0;
+                overflow: hidden;
+                border-radius: 7px;
+                background: #eee7d9;
+                box-shadow: 0 18px 50px rgba(13, 10, 8, 0.4);
+            }
+
+            .left-page,
+            .right-page {
+                flex: initial;
+                height: auto;
+                padding: clamp(1.1rem, 4vw, 2rem);
+                overflow: visible;
+            }
+
+            .left-page {
+                border-bottom: 1px solid rgba(91, 73, 52, 0.18);
+            }
+
+            .right-page {
+                background:
+                    radial-gradient(ellipse at 50% 0, rgba(255, 255, 255, 0.76), transparent 70%),
+                    linear-gradient(180deg, #f3efe6, #eae5da);
+            }
+
+            .area-nav {
+                max-height: 180px;
+            }
+
+            .book-footer {
+                margin-top: 1rem;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.9rem;
+            }
+
+            .photo-item img {
+                height: clamp(120px, 32vw, 210px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.55rem;
+            }
+
+            .left-page,
+            .right-page {
+                padding: 1rem;
+            }
+
+            .gallery {
+                gap: 0.65rem;
+                padding: 0;
+            }
+
+            .photo-item {
+                padding: 0;
+            }
+
+            .photo-item img {
+                height: 34vw;
+            }
+
+            .photo-caption {
+                padding: 0.5rem 0.05rem;
+                font-size: 0.68rem;
+            }
+
+            .pagination {
+                flex-wrap: wrap;
+                gap: 0.55rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .area-btn,
+            .photo-item,
+            .photo-item img {
+                transition: none;
+            }
+        }
     </style>
 </head>
 
@@ -515,8 +886,8 @@
             <!-- Spine shadow effect -->
             <div class="page left-page">
                 <header>
-                    <h1>Photo Album</h1>
-                    <p class="intro">"Memories collected, moments preserved."</p>
+                    <h1>Gallery Room</h1>
+                    <p class="intro">Every chapter, collected together. Browse the full photo archive.</p>
                 </header>
 
                 <nav class="area-nav" id="areaNav">
@@ -524,6 +895,7 @@
                 </nav>
 
                 <footer class="book-footer">
+                    <a class="home-link" href="../">← return to the hallway</a><br>
                     <p>Designed with &hearts; for the memories.</p>
                 </footer>
             </div>
@@ -575,6 +947,27 @@
 
         let allPhotos = [];
         let areas = new Set();
+        const roomDefinitions = {
+            'gallery-room': {
+                title: 'Gallery Room',
+                intro: 'A collection of photos from my home area.',
+                areas: ['02-00.My-Home-Area']
+            }
+        };
+        const roomKey = new URLSearchParams(window.location.search).get('room');
+        const room = roomDefinitions[roomKey] || null;
+
+        if (roomKey === 'living-room' || roomKey === 'reading-room') {
+            window.location.replace(`../room.html?room=${roomKey}`);
+        }
+
+        if (room) {
+            document.body.classList.add(`${roomKey}-view`);
+            document.title = `${room.title} // xrito`;
+            document.querySelector('h1').textContent = room.title;
+            document.querySelector('.intro').textContent = room.intro;
+            document.querySelector('.home-link').textContent = '← back to the hallway';
+        }
 
         function generateCaption(filename) {
             let name = filename.replace(/\.[^/.]+$/, "");
@@ -591,6 +984,8 @@
         }
 
         async function loadAllPhotos() {
+            if (roomKey === 'living-room' || roomKey === 'reading-room') return;
+
             allPhotos = [];
             areas.clear();
 
@@ -613,7 +1008,10 @@
                 }
 
                 updateAreaNavigation();
-                // do NOT call displayPhotos() here to keep initial state empty
+                if (room) {
+                    const firstAlbumButton = areaNav.querySelector('.area-btn');
+                    if (firstAlbumButton) firstAlbumButton.click();
+                }
 
             } catch (err) {
                 console.error('Failed to load photos.json:', err);
@@ -640,18 +1038,30 @@
         function updateAreaNavigation() {
             areaNav.innerHTML = '';
 
-            // Rename "Preface (All)" to "Welcome Page" and set area to 'welcome'
-            const welcomeBtn = document.createElement('button');
-            welcomeBtn.className = 'area-btn active'; // Active by default
-            welcomeBtn.setAttribute('data-area', 'welcome');
-            welcomeBtn.textContent = 'Welcome Page';
-            areaNav.appendChild(welcomeBtn);
+            if (!room) {
+                const welcomeBtn = document.createElement('button');
+                welcomeBtn.className = 'area-btn active';
+                welcomeBtn.setAttribute('data-area', 'welcome');
+                welcomeBtn.textContent = 'Welcome Page';
+                areaNav.appendChild(welcomeBtn);
+            } else if (roomKey === 'gallery-room') {
+                const allPhotosButton = document.createElement('button');
+                allPhotosButton.className = 'area-btn active';
+                allPhotosButton.setAttribute('data-area', 'all');
+                allPhotosButton.textContent = 'All Photos';
+                areaNav.appendChild(allPhotosButton);
+            }
 
-            areas.forEach(area => {
+            const visibleAreas = room
+                ? room.areas.filter(area => areas.has(area))
+                : Array.from(areas);
+
+            visibleAreas.forEach(area => {
                 const button = document.createElement('button');
                 button.className = 'area-btn';
                 button.setAttribute('data-area', area);
-                button.textContent = `Chapter: ${area.charAt(0).toUpperCase() + area.slice(1)}`;
+                const label = area.replace(/^\d+-\d+\./, '').replace(/-/g, ' ');
+                button.textContent = room ? label : `Chapter: ${area.charAt(0).toUpperCase() + area.slice(1)}`;
                 areaNav.appendChild(button);
             });
 
@@ -690,7 +1100,7 @@
             }
 
             // Pagination Logic
-            const photosPerPage = 4;
+            const photosPerPage = 6;
             const totalPages = Math.ceil(allAreaPhotos.length / photosPerPage);
 
             // Ensure page is within bounds
