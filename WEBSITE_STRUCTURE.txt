@@ -11,16 +11,22 @@ load their content and media from files in this repository.
 PAGE FLOW
 ---------
 index.html
-  The hallway homepage. Its four doors link to:
+  The game-menu homepage. It presents four selectable destinations:
 
-  Living Room   -> room.html?room=living-room
-  Reading Room  -> room.html?room=reading-room
+  The Lounge    -> room.html?room=living-room
+  The Archive   -> room.html?room=reading-room
   Gallery Room  -> gallery/index.html?room=gallery-room
   My Cafe       -> cafe.html
+  Bio           -> bio.html
 
-The Living Room and Reading Room are standalone scenes that display their
-matching GIFs. They do not show the photo archive. The Gallery Room is the
-only room that displays album photos.
+The homepage uses a title-screen layout with a player identity panel, a
+vertical main-menu, and destination previews. It does not use doors or a
+hallway.
+
+The Lounge and The Archive are standalone scenes that display their matching
+GIFs. They do not show the photo archive. The Gallery Room is the only room
+that displays album photos. The existing living-room and reading-room query
+slugs are kept for compatibility.
 
 
 PROJECT FILES
@@ -28,25 +34,33 @@ PROJECT FILES
 xrito-o.github.io/
 |
 |-- index.html
-|     Homepage and navigation hallway. Links visitors to all four rooms.
+|     Game-menu homepage. Links visitors to all five destinations and shows
+|     destination previews for the menu options.
 |
 |-- room.html
-|     Shared page for the Living Room and Reading Room. The "room" query
-|     parameter selects the title, description, colors, and room GIF.
+|     Shared immersive page for The Lounge and The Archive. The "room"
+|     query parameter selects the title, description, colors, and room GIF.
 |
 |-- cafe.html
-|     My Cafe page. Shows the cafe GIF and loads the music player.
+|     Immersive My Cafe page using assets/cafe 2.gif.
+|
+|-- bio.html
+|     Unix-man-page-inspired personal profile using NAME, SYNOPSIS,
+|     DESCRIPTION, OPTIONS, HISTORY, and SEE ALSO sections.
 |
 |-- css/
-|   `-- style.css
-|       Shared styles for the hallway, standalone rooms, and cafe.
-|       The Gallery Room has its own styles inside gallery/index.html.
+|   |-- style.css
+|   |     Shared site styles for standalone rooms and other pages.
+|   |     The Gallery Room has its own styles inside gallery/index.html.
+|   |-- gamemenu.css
+|   |     Styles for the homepage game-menu screen, including the identity
+|   |     panel, menu options, preview area, and responsive layouts.
+|   `-- immersive.css
+|         Full-screen scene layout for The Lounge, The Archive, and My Cafe.
+|   `-- bio.css
+|         Terminal/man-page styling for the standalone Bio page.
 |
 |-- js/
-|   |-- music-player.js
-|   |     Creates the music player, chooses a random track, and handles play,
-|   |     pause, volume, progress, and track changes. It tries autoplay, but
-|   |     browsers may require the visitor to press Play.
 |   |-- snow.js
 |   |     Draws and animates a light snowfall on a canvas; resizes with the window.
 |   `-- oneko.js
@@ -54,14 +68,12 @@ xrito-o.github.io/
 |         idles or sleeps. It remembers its state in browser local storage.
 |
 |-- assets/
-|   |-- living room.gif       Living Room scene.
-|   |-- reading room.gif      Reading Room scene.
-|   |-- 2v9sf72a41c81.gif     My Cafe scene.
+|   |-- b8b6a7d6269c50c.gif   The Lounge scene.
+|   |-- 55e8af23ff4e1055efd3605624dceb66.gif
+|                               The Archive scene.
+|   |-- cafe 2.gif             My Cafe scene.
 |   |-- oneko.gif             Sprite sheet used by js/oneko.js.
 |   `-- pfp.png               Homepage profile image.
-|
-|-- music/
-|     MP3 files used by js/music-player.js.
 |
 |-- gallery/
 |   |-- index.html

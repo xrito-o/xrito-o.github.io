@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@500;600&display=swap');
+
+.bio-page {
+    min-height: 100vh;
+    margin: 0;
+    background:
+        linear-gradient(rgba(3, 18, 25, 0.68), rgba(4, 25, 29, 0.86)),
+        linear-gradient(rgba(116, 255, 196, 0.032) 1px, transparent 1px),
+        url('../assets/bio.jpg') center / cover fixed;
+    background-size: auto, 100% 32px, cover;
+    color: #d8eee5;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.bio-noise {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.16;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,0.025) 3px 4px);
+}
+
+.bio-topbar {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4vw;
+    border-bottom: 1px solid rgba(116, 255, 196, 0.25);
+    background: rgba(3, 18, 25, 0.82);
+    backdrop-filter: blur(10px);
+}
+
+.bio-logo,
+.bio-back {
+    color: #edf4ff;
+    text-decoration: none;
+}
+
+.bio-logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.bio-logo span {
+    color: #74ffc4;
+}
+
+.bio-back {
+    color: #74ffc4;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+}
+
+.man-page {
+    width: min(820px, calc(100% - 3rem));
+    margin: 3.5rem auto 5rem;
+    padding: 2.2rem 2.5rem 1.8rem;
+    border: 1px solid rgba(116, 255, 196, 0.16);
+    background: rgba(3, 20, 24, 0.72);
+    box-shadow: 0 24px 80px rgba(2, 12, 18, 0.42);
+    backdrop-filter: blur(8px);
+}
+
+.man-title {
+    margin-bottom: 2.2rem;
+    font-size: 0.78rem;
+}
+
+.man-title div {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
+.man-title strong:nth-child(2) {
+    text-align: center;
+}
+
+.man-title strong:last-child {
+    text-align: right;
+}
+
+.man-section {
+    margin: 0 0 1.65rem;
+}
+
+.man-section h2 {
+    margin: 0 0 0.55rem 2.2rem;
+    color: #74ffc4;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+}
+
+.man-section p,
+.man-section dl {
+    margin: 0 0 0 4.4rem;
+    color: #bddbd1;
+    font-size: 0.88rem;
+    line-height: 1.85;
+}
+
+.man-section strong,
+.man-section code {
+    color: #edf4ff;
+}
+
+.man-section code {
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.man-section a {
+    color: #74ffc4;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.man-section a:hover,
+.man-section a:focus-visible {
+    color: #d8ff78;
+}
+
+.man-option {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.5rem;
+    margin-left: 4.4rem;
+}
+
+.man-option h3 {
+    margin: 0;
+    color: #edf4ff;
+    font-size: 0.88rem;
+    font-weight: 400;
+}
+
+.man-option p {
+    margin: 0;
+}
+
+.history dt {
+    color: #edf4ff;
+    font-weight: 600;
+}
+
+.history dd {
+    margin: 0 0 0 2.2rem;
+}
+
+.man-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 3.5rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(116, 255, 196, 0.22);
+    color: #87a99f;
+    font-size: 0.68rem;
+}
+
+.man-footer span:nth-child(2) {
+    text-align: center;
+}
+
+.man-footer span:last-child {
+    text-align: right;
+}
+
+@media (max-width: 620px) {
+    .bio-topbar {
+        height: 64px;
+    }
+
+    .man-page {
+        width: min(100% - 2rem, 820px);
+        margin-top: 2.5rem;
+        padding: 1.5rem 1.1rem;
+    }
+
+    .man-title div {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .man-title strong:nth-child(2) {
+        display: none;
+    }
+
+    .man-section h2 {
+        margin-left: 0;
+    }
+
+    .man-section p,
+    .man-section dl,
+    .man-option {
+        margin-left: 1.1rem;
+    }
+
+    .man-option {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+    }
+}

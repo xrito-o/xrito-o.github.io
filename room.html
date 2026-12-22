@@ -7,63 +7,61 @@
     <meta name="theme-color" content="#0d1616">
     <title>Room // xrito</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/immersive.css">
 </head>
 
-<body class="room-page">
-    <div class="aura-container" aria-hidden="true">
-        <div class="aura-blob"></div>
-        <div class="aura-blob aura-blob-2"></div>
-    </div>
-
-    <main class="room-page-container" id="roomContent">
-        <a class="room-back" href="./">← back to the hallway</a>
-        <header class="room-header">
-            <p class="room-kicker" id="roomKicker"></p>
-            <h1 id="roomTitle" data-text=""></h1>
-            <p class="room-description" id="roomDescription"></p>
-        </header>
-
-        <figure class="room-stage">
+<body class="room-page immersive-room">
+    <main class="immersive-room-shell" id="roomContent">
+        <figure class="immersive-room-stage">
             <img id="roomImage" alt="">
-            <figcaption id="roomCaption"></figcaption>
         </figure>
 
-        <footer class="room-footer">
-            <span id="roomFootnote"></span>
-            <a href="gallery/index.html?room=gallery-room">visit the Gallery Room →</a>
-        </footer>
+        <div class="immersive-vignette" aria-hidden="true"></div>
+        <header class="immersive-room-topbar">
+            <a class="immersive-back" href="./">← main menu</a>
+            <p id="roomKicker"></p>
+            <a href="gallery/index.html?room=gallery-room">Gallery ↗</a>
+        </header>
+
+        <section class="immersive-room-copy">
+            <p id="roomFootnote"></p>
+            <h1 id="roomTitle" data-text=""></h1>
+            <p id="roomDescription"></p>
+            <small id="roomCaption"></small>
+        </section>
     </main>
 
     <main class="room-page-container room-not-found" id="roomNotFound" hidden>
         <p class="room-kicker">signal not found</p>
         <h1>Unknown room</h1>
         <p>That room does not exist in this house.</p>
-        <a class="room-back" href="./">← back to the hallway</a>
+        <a class="room-back" href="./">← main menu</a>
     </main>
 
     <script>
         const rooms = {
             'living-room': {
-                title: 'Living Room',
-                kicker: 'ROOM 01 // HOME',
-                description: 'A soft place to land. Let the day slow down for a while.',
-                caption: 'The fire is on. Make yourself at home.',
-                footnote: 'warm light // familiar things',
-                image: 'assets/living%20room.gif'
+                title: 'The Lounge',
+                kicker: 'ROOM 01 // SOCIAL',
+                description: 'A relaxed place to share plans, travels, and the little things happening now.',
+                caption: 'Take a seat. Stay awhile.',
+                footnote: 'conversations // detours',
+                image: 'assets/b8b6a7d6269c50c.gif'
             },
             'reading-room': {
-                title: 'Reading Room',
-                kicker: 'ROOM 02 // QUIET',
-                description: 'A quiet desk by the window, somewhere to read and let your thoughts wander.',
-                caption: 'Stay as long as you like.',
-                footnote: 'one more page // no rush',
-                image: 'assets/reading%20room.gif'
+                title: 'The Archive',
+                kicker: 'ROOM 02 // STORIES',
+                description: 'A collection of writing, observations, and notes worth keeping.',
+                caption: 'Read, remember, wander.',
+                footnote: 'saved pages // open thoughts',
+                image: 'assets/55e8af23ff4e1055efd3605624dceb66.gif'
             }
         };
 
-        const room = rooms[new URLSearchParams(window.location.search).get('room')];
+        const roomKey = new URLSearchParams(window.location.search).get('room');
+        const room = rooms[roomKey];
         if (room) {
-            document.body.classList.add(`${room.title.toLowerCase().replace(' ', '-')}-page`);
+            document.body.classList.add(`${roomKey}-page`);
             document.title = `${room.title} // xrito`;
             document.getElementById('roomKicker').textContent = room.kicker;
             document.getElementById('roomTitle').textContent = room.title;

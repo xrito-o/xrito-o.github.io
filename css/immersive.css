@@ -1,0 +1,495 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap');
+
+.immersive-room,
+.immersive-cafe {
+    min-height: 100vh;
+    display: block;
+    overflow: hidden;
+    background: #080910;
+    color: #f4f6ff;
+}
+
+.immersive-room::before,
+.immersive-room::after,
+.immersive-cafe::before,
+.immersive-cafe::after {
+    display: none;
+}
+
+.immersive-room-shell,
+.immersive-cafe-shell {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.immersive-room-stage,
+.immersive-cafe-stage {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    background: #080910;
+}
+
+.immersive-room-stage img,
+.immersive-cafe-stage img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.immersive-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(5, 6, 12, 0.78) 0%, rgba(5, 6, 12, 0.18) 48%, rgba(5, 6, 12, 0.5) 100%),
+        linear-gradient(0deg, rgba(5, 6, 12, 0.72) 0%, transparent 48%);
+}
+
+.immersive-cafe-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(5, 6, 12, 0.72) 0%, transparent 54%, rgba(5, 6, 12, 0.42) 100%),
+        linear-gradient(0deg, rgba(5, 6, 12, 0.78) 0%, transparent 48%);
+}
+
+.immersive-room-topbar,
+.immersive-cafe-topbar {
+    height: 68px;
+    padding: 0 3vw;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    background: linear-gradient(180deg, rgba(5,6,12,0.72), transparent);
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.immersive-room-topbar p,
+.immersive-cafe-topbar p {
+    margin: 0;
+    color: rgba(244,246,255,0.72);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+}
+
+.immersive-room-topbar > a:last-child {
+    justify-self: end;
+}
+
+.immersive-back,
+.immersive-room-topbar > a:last-child {
+    color: #fff;
+    font: 500 0.62rem 'IBM Plex Mono', monospace;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.immersive-back:hover,
+.immersive-room-topbar > a:last-child:hover {
+    color: #67efff;
+}
+
+.immersive-room-copy {
+    width: min(620px, 82vw);
+    position: absolute;
+    z-index: 4;
+    left: 6vw;
+    bottom: 7vh;
+    text-shadow: 0 3px 20px rgba(0,0,0,0.75);
+}
+
+.immersive-room-copy > p:first-child {
+    margin: 0 0 0.55rem;
+    color: #67efff;
+    font: 500 0.58rem 'IBM Plex Mono', monospace;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.immersive-room-copy h1 {
+    margin: 0;
+    color: #fff;
+    font: 400 clamp(3.8rem, 9vw, 8.5rem)/0.82 'Black Ops One', sans-serif;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+}
+
+.immersive-room-copy #roomDescription {
+    max-width: 520px;
+    margin: 1.15rem 0 0.4rem;
+    color: rgba(244,246,255,0.88);
+    font: 600 1rem 'Rajdhani', sans-serif;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.immersive-room-copy small {
+    color: rgba(244,246,255,0.62);
+    font: 0.58rem 'IBM Plex Mono', monospace;
+    letter-spacing: 0.1em;
+}
+
+.living-room-page {
+    --room-accent: #d2a66c;
+}
+
+.reading-room-page {
+    --room-accent: #9fc7df;
+}
+
+.immersive-cafe-title {
+    position: absolute;
+    z-index: 4;
+    left: 4vw;
+    bottom: 4.5vh;
+    text-shadow: 0 3px 18px rgba(0,0,0,0.8);
+}
+
+.immersive-cafe-title p {
+    margin: 0 0 0.25rem;
+    color: #e7ae6a;
+    font: 500 0.58rem 'IBM Plex Mono', monospace;
+    letter-spacing: 0.16em;
+}
+
+.immersive-cafe-title h1 {
+    margin: 0;
+    font: 400 clamp(3.5rem, 8vw, 7.5rem)/0.85 'Black Ops One', sans-serif;
+    text-transform: uppercase;
+}
+
+.immersive-jukebox {
+    max-width: min(520px, 43vw) !important;
+    max-height: 72vh;
+    margin: 0 !important;
+    position: absolute;
+    z-index: 6;
+    right: 3vw;
+    bottom: 3vh;
+    overflow: auto;
+    backdrop-filter: blur(16px);
+    background: rgba(8, 10, 16, 0.86) !important;
+    text-align: left;
+}
+
+.immersive-jukebox .jukebox-heading {
+    align-items: start;
+}
+
+.immersive-jukebox .jukebox-tracks {
+    grid-template-columns: 1fr;
+}
+
+.immersive-cafe-topbar {
+    grid-template-columns: 1fr 1fr;
+}
+
+.immersive-cafe-topbar p {
+    justify-self: end;
+}
+
+.immersive-cafe-stage img {
+    filter: brightness(0.82) contrast(1.08);
+}
+
+@media (max-width: 850px) {
+    .immersive-room,
+    .immersive-cafe {
+        overflow-y: auto;
+    }
+
+    .immersive-room-shell,
+    .immersive-cafe-shell {
+        min-height: 100svh;
+    }
+
+    .immersive-room-stage,
+    .immersive-cafe-stage {
+        position: absolute;
+        height: 68svh;
+        bottom: auto;
+    }
+
+    .immersive-room-stage img,
+    .immersive-cafe-stage img {
+        object-position: center;
+    }
+
+    .immersive-vignette {
+        background: linear-gradient(0deg, #080910 0%, rgba(8,9,16,0.88) 33%, transparent 68%);
+    }
+
+    .immersive-room-copy {
+        left: 1.25rem;
+        bottom: 3vh;
+    }
+
+    .immersive-room-copy h1 {
+        font-size: clamp(3.2rem, 16vw, 5.5rem);
+    }
+
+    .immersive-cafe-title {
+        left: 1.25rem;
+        bottom: auto;
+        top: 65svh;
+    }
+
+    .immersive-cafe-title h1 {
+        font-size: clamp(3.2rem, 15vw, 5.5rem);
+    }
+
+    .immersive-jukebox {
+        max-width: calc(100% - 2.5rem) !important;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        max-height: 34svh;
+    }
+}
+
+@media (max-width: 600px) {
+    .immersive-room-topbar,
+    .immersive-cafe-topbar {
+        height: 58px;
+        padding: 0 1rem;
+    }
+
+    .immersive-room-topbar p,
+    .immersive-cafe-topbar p {
+        display: none;
+    }
+
+    .immersive-room-topbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .immersive-cafe-topbar {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-jukebox .jukebox-tracks {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .immersive-room-stage img,
+    .immersive-cafe-stage img {
+        transition: none;
+    }
+}
+nge-guestbook input,
+.lounge-guestbook textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid rgba(244,246,255,0.18);
+    border-radius: 0;
+    outline: none;
+    background: rgba(0,0,0,0.32);
+    color: #fff;
+    font: 0.68rem 'Rajdhani', sans-serif;
+}
+
+.lounge-guestbook input {
+    height: 25px;
+}
+
+.lounge-guestbook textarea {
+    height: 42px;
+    resize: vertical;
+}
+
+.lounge-guestbook input:focus,
+.lounge-guestbook textarea:focus {
+    border-color: #67efff;
+}
+
+.lounge-guestbook button {
+    grid-column: 2;
+    justify-self: start;
+    border: 1px solid #d2a66c;
+    background: transparent;
+    color: #d2a66c;
+    font: 500 0.52rem 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.guestbook-entries p {
+    margin: 5px 0 0;
+    color: rgba(244,246,255,0.62);
+    font: 0.62rem/1.25 'Rajdhani', sans-serif;
+}
+
+@media (max-width: 900px) {
+    .living-room-page .immersive-room-shell {
+        min-height: 1250px;
+        overflow: visible;
+    }
+
+    .living-room-page .immersive-room-stage,
+    .living-room-page .immersive-vignette {
+        height: 100vh;
+    }
+
+    .lounge-dashboard {
+        width: auto;
+        max-height: none;
+        top: calc(100vh - 20px);
+        right: 16px;
+        left: 16px;
+    }
+}
+
+.immersive-cafe-title {
+    position: absolute;
+    z-index: 4;
+    left: 4vw;
+    bottom: 4.5vh;
+    text-shadow: 0 3px 18px rgba(0,0,0,0.8);
+}
+
+.immersive-cafe-title p {
+    margin: 0 0 0.25rem;
+    color: #e7ae6a;
+    font: 500 0.58rem 'IBM Plex Mono', monospace;
+    letter-spacing: 0.16em;
+}
+
+.immersive-cafe-title h1 {
+    margin: 0;
+    font: 400 clamp(3.5rem, 8vw, 7.5rem)/0.85 'Black Ops One', sans-serif;
+    text-transform: uppercase;
+}
+
+.immersive-jukebox {
+    max-width: min(520px, 43vw) !important;
+    max-height: 72vh;
+    margin: 0 !important;
+    position: absolute;
+    z-index: 6;
+    right: 3vw;
+    bottom: 3vh;
+    overflow: auto;
+    backdrop-filter: blur(16px);
+    background: rgba(8, 10, 16, 0.86) !important;
+    text-align: left;
+}
+
+.immersive-jukebox .jukebox-heading {
+    align-items: start;
+}
+
+.immersive-jukebox .jukebox-tracks {
+    grid-template-columns: 1fr;
+}
+
+.immersive-cafe-topbar {
+    grid-template-columns: 1fr 1fr;
+}
+
+.immersive-cafe-topbar p {
+    justify-self: end;
+}
+
+.immersive-cafe-stage img {
+    filter: brightness(0.82) contrast(1.08);
+}
+
+@media (max-width: 850px) {
+    .immersive-room,
+    .immersive-cafe {
+        overflow-y: auto;
+    }
+
+    .immersive-room-shell,
+    .immersive-cafe-shell {
+        min-height: 100svh;
+    }
+
+    .immersive-room-stage,
+    .immersive-cafe-stage {
+        position: absolute;
+        height: 68svh;
+        bottom: auto;
+    }
+
+    .immersive-room-stage img,
+    .immersive-cafe-stage img {
+        object-position: center;
+    }
+
+    .immersive-vignette {
+        background: linear-gradient(0deg, #080910 0%, rgba(8,9,16,0.88) 33%, transparent 68%);
+    }
+
+    .immersive-room-copy {
+        left: 1.25rem;
+        bottom: 3vh;
+    }
+
+    .immersive-room-copy h1 {
+        font-size: clamp(3.2rem, 16vw, 5.5rem);
+    }
+
+    .immersive-cafe-title {
+        left: 1.25rem;
+        bottom: auto;
+        top: 65svh;
+    }
+
+    .immersive-cafe-title h1 {
+        font-size: clamp(3.2rem, 15vw, 5.5rem);
+    }
+
+    .immersive-jukebox {
+        max-width: calc(100% - 2.5rem) !important;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        max-height: 34svh;
+    }
+}
+
+@media (max-width: 600px) {
+    .immersive-room-topbar,
+    .immersive-cafe-topbar {
+        height: 58px;
+        padding: 0 1rem;
+    }
+
+    .immersive-room-topbar p,
+    .immersive-cafe-topbar p {
+        display: none;
+    }
+
+    .immersive-room-topbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .immersive-cafe-topbar {
+        grid-template-columns: 1fr;
+    }
+
+    .immersive-jukebox .jukebox-tracks {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .immersive-room-stage img,
+    .immersive-cafe-stage img {
+        transition: none;
+    }
+}

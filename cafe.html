@@ -4,34 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0d1616">
+    <meta name="theme-color" content="#080910">
     <title>My Cafe // xrito</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/immersive.css">
 </head>
 
-<body class="cafe-page">
-    <div class="aura-container" aria-hidden="true">
-        <div class="aura-blob"></div>
-        <div class="aura-blob aura-blob-2"></div>
-    </div>
+<body class="cafe-page immersive-cafe">
+    <main class="immersive-cafe-shell">
+        <figure class="immersive-cafe-stage">
+            <img src="assets/cafe%202.gif" alt="A neon cafe at night">
+        </figure>
 
-    <main class="container">
-        <a class="cafe-back" href="./">← back to the hallway</a>
-        <header>
-            <p class="cafe-sign">open late // stay a while</p>
-            <h1 data-text="my cafe">my cafe</h1>
-            <p class="cafe-tagline">A quiet corner of the Wired. Put on a song and take your time.</p>
+        <div class="immersive-cafe-vignette" aria-hidden="true"></div>
+
+        <header class="immersive-cafe-topbar">
+            <a class="immersive-back" href="./">← main menu</a>
+            <p>ROOM 04 // NIGHT</p>
+            <a href="bio.html">Bio ↗</a>
         </header>
 
-        <section class="cafe-scene" aria-label="The cafe">
-            <div class="cafe-gif-frame">
-                <img class="cafe-gif" src="assets/2v9sf72a41c81.gif" alt="A looping scene from my cafe">
-            </div>
-            <p class="cafe-note">your seat is waiting.</p>
+        <section class="immersive-cafe-title">
+            <p>late window // open all night</p>
+            <h1>My Cafe</h1>
         </section>
     </main>
 
-    <script src="js/music-player.js"></script>
+    <script src="js/oneko.js"></script>
     <script src="js/snow.js"></script>
 </body>
 

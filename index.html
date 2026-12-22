@@ -6,71 +6,100 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>xrito // the wired</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/gamemenu.css">
 </head>
 
-<body class="room-home">
-    <div class="aura-container">
-        <div class="aura-blob"></div>
-        <div class="aura-blob aura-blob-2"></div>
-    </div>
+<body class="game-menu">
+    <div class="menu-bg" aria-hidden="true"></div>
+    <div class="menu-noise" aria-hidden="true"></div>
 
-    <div class="container">
-        <header>
-            <h1 data-text="xrito">xrito</h1>
+    <header class="menu-topbar">
+        <a class="menu-logo" href="./">XRITO<span>_NET</span></a>
+        <div class="menu-system"><i></i> SYSTEM ONLINE</div>
+    </header>
 
-            <div class="pfp-container">
-                <img src="assets/pfp.png" alt="Profile Picture" class="pfp">
+    <main class="menu-screen">
+        <section class="menu-identity" aria-labelledby="game-title">
+            <div class="identity-avatar">
+                <img src="assets/pfp.png" alt="">
+                <span>PLAYER 01</span>
             </div>
-        </header>
+            <p class="menu-kicker">/// PERSONAL SYSTEM</p>
+            <h1 id="game-title">XRITO<br><em>WORLD</em></h1>
+            <p class="menu-caption">SELECT DESTINATION</p>
+        </section>
 
-        <main>
-            <p>
-                Welcome to my little corner of the Wired.
-                Pick a room and stay for a while.
-            </p>
+        <nav class="main-menu" aria-label="Main menu">
+            <a href="room.html?room=living-room" class="menu-option" data-preview="living">
+                <span class="option-number">01</span>
+                <span class="option-label">
+                    <strong>The Lounge</strong>
+                    <small>Social / Travel</small>
+                </span>
+                <span class="option-arrow">›</span>
+            </a>
+            <a href="room.html?room=reading-room" class="menu-option" data-preview="reading">
+                <span class="option-number">02</span>
+                <span class="option-label">
+                    <strong>The Archive</strong>
+                    <small>Stories / Notes</small>
+                </span>
+                <span class="option-arrow">›</span>
+            </a>
+            <a href="gallery/index.html?room=gallery-room" class="menu-option" data-preview="gallery">
+                <span class="option-number">03</span>
+                <span class="option-label">
+                    <strong>Gallery Room</strong>
+                    <small>Collection / Memories</small>
+                </span>
+                <span class="option-arrow">›</span>
+            </a>
+            <a href="cafe.html" class="menu-option" data-preview="cafe">
+                <span class="option-number">04</span>
+                <span class="option-label">
+                    <strong>My Cafe</strong>
+                    <small>Night / After Hours</small>
+                </span>
+                <span class="option-arrow">›</span>
+            </a>
+            <a href="bio.html" class="menu-option" data-preview="bio">
+                <span class="option-number">05</span>
+                <span class="option-label">
+                    <strong>Bio</strong>
+                    <small>Profile / About</small>
+                </span>
+                <span class="option-arrow">›</span>
+            </a>
+        </nav>
 
-            <p class="hallway-sign">YOU ARE HERE // CHOOSE A DOOR</p>
+        <aside class="menu-preview" aria-hidden="true">
+            <div class="preview-frame preview-living">
+                <img src="assets/b8b6a7d6269c50c.gif" alt="">
+            </div>
+            <div class="preview-frame preview-reading">
+                <img src="assets/55e8af23ff4e1055efd3605624dceb66.gif" alt="">
+            </div>
+            <div class="preview-frame preview-gallery">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="preview-frame preview-cafe">
+                <img src="assets/cafe%202.gif" alt="">
+            </div>
+            <div class="preview-frame preview-bio">
+                <img src="assets/bio.jpg" alt="">
+            </div>
+            <div class="preview-scanlines"></div>
+        </aside>
+    </main>
 
-            <nav class="room-hallway" aria-label="Explore the rooms">
-                <a href="room.html?room=living-room" class="room-door living-room">
-                    <span class="room-preview" aria-hidden="true">
-                        <img src="assets/living%20room.gif" alt="">
-                    </span>
-                    <span class="door-name">Living Room</span>
-                    <span class="door-description">Travel, home, and shared moments</span>
-                    <span class="door-enter">step inside →</span>
-                </a>
-                <a href="room.html?room=reading-room" class="room-door reading-room">
-                    <span class="room-preview" aria-hidden="true">
-                        <img src="assets/reading%20room.gif" alt="">
-                    </span>
-                    <span class="door-name">Reading Room</span>
-                    <span class="door-description">Old photos and stories from before</span>
-                    <span class="door-enter">step inside →</span>
-                </a>
-                <a href="gallery/index.html?room=gallery-room" class="room-door gallery-room">
-                    <span class="room-preview gallery-preview" aria-hidden="true">
-                        <span></span><span></span><span></span>
-                    </span>
-                    <span class="door-name">Gallery Room</span>
-                    <span class="door-description">Browse every album in one place</span>
-                    <span class="door-enter">view the collection →</span>
-                </a>
-                <a href="cafe.html" class="room-door my-cafe">
-                    <span class="room-preview" aria-hidden="true">
-                        <img src="assets/2v9sf72a41c81.gif" alt="">
-                    </span>
-                    <span class="door-name">My Cafe</span>
-                    <span class="door-description">A quiet corner, a little music</span>
-                    <span class="door-enter">come on in →</span>
-                </a>
-            </nav>
-        </main>
+    <footer class="menu-footer">
+        <span>ENTER — SELECT</span>
+        <span>ESC — BACK</span>
+        <span>BUILD 09.21</span>
+    </footer>
 
-        <script src="js/oneko.js"></script>
-        <script src="js/snow.js"></script>
-    </div>
-
+    <script src="js/oneko.js"></script>
+    <script src="js/snow.js"></script>
 </body>
 
 </html>
